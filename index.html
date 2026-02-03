@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cedar & Stone — Content Partnership Proposal</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #161616;
+    --border: #222222;
+    --muted: #555555;
+    --warm: #8a7560;
+    --cedar: #b8956a;
+    --light: #d4c5b3;
+    --white: #e8e0d6;
+    --bright: #f5f0eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+  }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Slide System ── */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    scroll-snap-align: start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-inner {
+    max-width: 1100px;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── Typography ── */
+  .serif {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .headline {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--bright);
+  }
+
+  .headline em {
+    font-style: italic;
+    color: var(--cedar);
+  }
+
+  .subhead {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1.3;
+    color: var(--light);
+  }
+
+  .body-text {
+    font-size: 1.05rem;
+    color: var(--light);
+    line-height: 1.8;
+    max-width: 640px;
+  }
+
+  .label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm);
+    margin-bottom: 24px;
+  }
+
+  .number {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 8rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    position: absolute;
+    top: -20px;
+    left: -10px;
+    user-select: none;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--cedar);
+    margin: 32px 0;
+  }
+
+  .divider-v {
+    width: 1px;
+    height: 48px;
+    background: var(--cedar);
+    margin: 0 auto;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+  }
+
+  .card-grid {
+    display: grid;
+    gap: 2px;
+  }
+
+  .card-grid-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .card-grid-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
+
+  .card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--bright);
+    margin-bottom: 16px;
+  }
+
+  .card p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .card .card-num {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--border);
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  /* ── Pillar Cards ── */
+  .pillar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cedar), transparent);
+  }
+
+  .pillar-card .pillar-num {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--border);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .pillar-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.8rem;
+    color: var(--cedar);
+    margin-bottom: 20px;
+  }
+
+  .pillar-card .what-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    margin-top: 20px;
+  }
+
+  .pillar-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .pillar-card ul li {
+    font-size: 0.9rem;
+    color: var(--light);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .pillar-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 6px;
+    height: 1px;
+    background: var(--warm);
+  }
+
+  .pillar-card .why-text {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.7;
+    margin-top: 8px;
+  }
+
+  /* ── Quote Block ── */
+  .quote-block {
+    border-left: 2px solid var(--cedar);
+    padding-left: 32px;
+    margin: 40px 0;
+  }
+
+  .quote-block p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--light);
+    line-height: 1.5;
+  }
+
+  /* ── Ladder ── */
+  .ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .ladder-step {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    background: var(--card);
+  }
+
+  .ladder-step:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ladder-level {
+    width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.4rem;
+    color: var(--warm);
+    flex-shrink: 0;
+  }
+
+  .ladder-content {
+    padding: 28px 32px;
+    flex: 1;
+  }
+
+  .ladder-content h4 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    color: var(--bright);
+    margin-bottom: 6px;
+  }
+
+  .ladder-content p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── Podcast Options ── */
+  .option-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 48px;
+    position: relative;
+  }
+
+  .option-card.recommended {
+    border-color: var(--cedar);
+  }
+
+  .option-card.recommended::after {
+    content: 'RECOMMENDED';
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    font-size: 0.6rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--cedar);
+  }
+
+  .option-card h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: var(--bright);
+    margin-bottom: 8px;
+  }
+
+  .option-card .option-pos {
+    font-size: 0.9rem;
+    color: var(--cedar);
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+
+  .option-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .option-card ul li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding: 5px 0 5px 16px;
+    position: relative;
+  }
+
+  .option-card ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 13px;
+    width: 6px;
+    height: 1px;
+    background: var(--warm);
+  }
+
+  /* ── Final Slide ── */
+  .final-text {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    line-height: 1.7;
+    color: var(--light);
+    max-width: 780px;
+  }
+
+  .final-text strong {
+    color: var(--cedar);
+    font-weight: 400;
+  }
+
+  /* ── Ambient Glow ── */
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  .glow-warm {
+    background: #b8956a;
+    width: 600px;
+    height: 600px;
+  }
+
+  .glow-cool {
+    background: #6a8ab8;
+    width: 400px;
+    height: 400px;
+  }
+
+  /* ── Strikethrough list ── */
+  .strike-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .strike-list li {
+    font-size: 1.05rem;
+    color: var(--muted);
+    padding: 8px 0;
+    text-decoration: line-through;
+    text-decoration-color: var(--border);
+  }
+
+  .strike-list li.active {
+    color: var(--bright);
+    text-decoration: none;
+  }
+
+  /* ── Not list ── */
+  .not-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .not-list li {
+    font-size: 0.95rem;
+    color: var(--muted);
+    padding: 6px 0 6px 24px;
+    position: relative;
+  }
+
+  .not-list li::before {
+    content: '×';
+    position: absolute;
+    left: 0;
+    color: var(--warm);
+    font-size: 1.1rem;
+  }
+
+  /* ── Spacers ── */
+  .mt-sm { margin-top: 16px; }
+  .mt-md { margin-top: 32px; }
+  .mt-lg { margin-top: 48px; }
+  .mt-xl { margin-top: 64px; }
+  .mb-md { margin-bottom: 32px; }
+  .mb-lg { margin-bottom: 48px; }
+
+  .fade { color: var(--muted); }
+  .cedar { color: var(--cedar); }
+  .bright { color: var(--bright); }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .slide { padding: 60px 28px; }
+    .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr; }
+    .card { padding: 28px; }
+    .pillar-card { padding: 32px 28px; }
+    .ladder-level { width: 60px; font-size: 1rem; }
+    .option-card { padding: 32px; }
+    .number { font-size: 5rem; }
+  }
+
+  /* ── Nav Dots ── */
+  .nav-dots {
+    position: fixed;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 100;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .nav-dot:hover,
+  .nav-dot.active {
+    background: var(--cedar);
+    transform: scale(1.4);
+  }
+
+  /* ── Slide Counter ── */
+  .slide-counter {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    z-index: 100;
+    font-weight: 400;
+  }
+
+  /* ── Print / PDF ── */
+  @media print {
+    html { scroll-snap-type: none; }
+    .slide {
+      page-break-after: always;
+      min-height: 100vh;
+    }
+    .nav-dots, .slide-counter { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<div class="nav-dots" id="navDots"></div>
+<div class="slide-counter" id="slideCounter">01 / 12</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 01 — COVER -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-1">
+  <div class="glow glow-warm" style="top: -200px; right: -200px;"></div>
+  <div class="slide-inner" style="text-align: center;">
+    <p class="label" style="margin-bottom: 40px;">A Content Partnership Proposal</p>
+    <h1 class="headline" style="margin-bottom: 24px;">
+      Cedar & Stone
+    </h1>
+    <div class="divider" style="margin: 24px auto;"></div>
+    <p class="subhead serif" style="max-width: 600px; margin: 0 auto; color: var(--muted);">
+      Building the most trusted voice<br>in high-end sauna & wellness
+    </p>
+    <p style="margin-top: 64px; font-size: 0.75rem; letter-spacing: 0.15em; color: var(--border);">CONFIDENTIAL</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 02 — CORE INSIGHT -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-2">
+  <div class="glow glow-warm" style="bottom: -300px; left: -200px;"></div>
+  <div class="slide-inner">
+    <p class="label">The Core Insight</p>
+    <h2 class="headline" style="margin-bottom: 40px;">
+      They're not buying <em>heat.</em>
+    </h2>
+    <p class="body-text mb-lg">
+      High-end sauna buyers are buying identity, sanctuary, craftsmanship, and trust.
+    </p>
+
+    <div class="card-grid card-grid-4 mt-lg">
+      <div class="card" style="text-align: center; padding: 32px 20px;">
+        <h3 style="font-size: 1.2rem;">Identity</h3>
+      </div>
+      <div class="card" style="text-align: center; padding: 32px 20px;">
+        <h3 style="font-size: 1.2rem;">Sanctuary</h3>
+      </div>
+      <div class="card" style="text-align: center; padding: 32px 20px;">
+        <h3 style="font-size: 1.2rem;">Craftsmanship</h3>
+      </div>
+      <div class="card" style="text-align: center; padding: 32px 20px;">
+        <h3 style="font-size: 1.2rem;">Trust</h3>
+      </div>
+    </div>
+
+    <div class="quote-block mt-xl">
+      <p>Price is rarely the blocker.<br>Confidence is.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 03 — WINNING FORMULA -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-3">
+  <div class="slide-inner">
+    <p class="label">What Wins This Market</p>
+    <h2 class="headline" style="margin-bottom: 48px;">
+      The brand that <em>wins</em> is<br>the one that—
+    </h2>
+
+    <div class="card-grid card-grid-4">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Proves Taste</h3>
+        <p>Design restraint. Material obsession. Details that make architects nod quietly.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Transfers Trust</h3>
+        <p>Real builds, real clients, real process. Reduce perceived risk before the call.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Feels Human</h3>
+        <p>Founder voice. Real stories. Meaning without performance.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h3>Feels Inevitable</h3>
+        <p>Not one of many options. The only serious choice.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 04 — THE PROBLEM -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-4">
+  <div class="glow glow-cool" style="top: -100px; right: -100px;"></div>
+  <div class="slide-inner">
+    <p class="label">The Category Problem</p>
+    <h2 class="headline" style="margin-bottom: 48px;">
+      Why most sauna<br>content <em>fails.</em>
+    </h2>
+
+    <ul class="not-list" style="max-width: 560px;">
+      <li>Everything looks the same — empty cedar rooms, steam, generic wellness claims</li>
+      <li>Everyone talks benefits, no one tells stories</li>
+      <li>No vulnerability, no process, no soul</li>
+      <li>Feels transactional, not meaningful</li>
+    </ul>
+
+    <div class="quote-block mt-xl">
+      <p>Buyers scroll, but don't connect.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 05 — THE OPPORTUNITY -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-5">
+  <div class="glow glow-warm" style="top: 50%; left: -300px; transform: translateY(-50%);"></div>
+  <div class="slide-inner">
+    <p class="label">The Opportunity</p>
+    <h2 class="headline" style="margin-bottom: 20px;">
+      Why Cedar & Stone<br>can <em>own this.</em>
+    </h2>
+    <p class="body-text mb-lg" style="color: var(--muted);">
+      Four competitive advantages. No competitor combines all four.
+    </p>
+
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <h3>Craft Obsession</h3>
+        <p>Custom, design-forward, not mass-produced. Every build is a statement.</p>
+      </div>
+      <div class="card">
+        <h3>Human Meaning</h3>
+        <p>Sauna as ritual, healing space, connection — not a product category.</p>
+      </div>
+      <div class="card">
+        <h3>Founder-Led Credibility</h3>
+        <p>Real voice, real stakes. Not a marketing department — a person with conviction.</p>
+      </div>
+      <div class="card">
+        <h3>Cultural Authority</h3>
+        <p>Sauna as tradition, not trend. Deep roots, not shallow wellness aesthetics.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 06 — CONTENT JOB TO BE DONE -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-6">
+  <div class="slide-inner">
+    <p class="label">The Content Job to Be Done</p>
+    <h2 class="headline" style="margin-bottom: 20px;">
+      Content doesn't need<br>to <em>"sell."</em>
+    </h2>
+    <p class="body-text mb-lg" style="color: var(--muted);">
+      It needs to do four things.
+    </p>
+
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Transfer Trust</h3>
+        <p>Show real builds, real clients, real process. Reduce perceived risk before the first conversation.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Prove Taste</h3>
+        <p>Design restraint, materials, details, integration. Make architects and high-end homeowners nod quietly.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Establish Authority</h3>
+        <p>Teach without preaching. Speak calmly from experience, not hype.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h3>Create Intimacy</h3>
+        <p>Founder voice. Real stories. Meaning without cringe.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 07 — THREE PILLARS -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-7" style="padding-top: 80px; padding-bottom: 80px;">
+  <div class="glow glow-warm" style="bottom: -200px; right: -200px;"></div>
+  <div class="slide-inner">
+    <p class="label">The 3 Content Pillars</p>
+    <h2 class="headline" style="margin-bottom: 48px;">
+      Simple. <em>Memorable.</em>
+    </h2>
+
+    <div class="card-grid card-grid-3">
+      <div class="pillar-card">
+        <div class="pillar-num">01</div>
+        <h3>Craft & Mastery</h3>
+        <div class="what-label">What we show</div>
+        <ul>
+          <li>Process</li>
+          <li>Details</li>
+          <li>Mistakes that led to higher standards</li>
+        </ul>
+        <div class="what-label">Why it works</div>
+        <p class="why-text">Luxury buyers trust obsessive builders. Craft stories justify premium pricing without ever saying price.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">02</div>
+        <h3>Soul & Sanctuary</h3>
+        <div class="what-label">What we show</div>
+        <ul>
+          <li>Client stories</li>
+          <li>Family rituals</li>
+          <li>Healing, stress relief, connection</li>
+        </ul>
+        <div class="what-label">Why it works</div>
+        <p class="why-text">Emotional resonance closes luxury deals. Saunas become spaces that matter — not rooms.</p>
+      </div>
+      <div class="pillar-card">
+        <div class="pillar-num">03</div>
+        <h3>Vision & Voice</h3>
+        <div class="what-label">What we show</div>
+        <ul>
+          <li>Founder perspective</li>
+          <li>Industry insights</li>
+          <li>Hard decisions, values, direction</li>
+        </ul>
+        <div class="what-label">Why it works</div>
+        <p class="why-text">People buy from leaders they trust. Founder-led brands outperform in high-consideration categories.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 08 — VULNERABILITY LADDER -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-8">
+  <div class="slide-inner">
+    <p class="label">Vulnerability — Done Right</p>
+    <h2 class="headline" style="margin-bottom: 16px;">
+      Not trauma. Not cringe.<br><em>Trust.</em>
+    </h2>
+    <p class="body-text mb-lg" style="color: var(--muted);">
+      Every vulnerable moment must increase trust, not sympathy. We ladder it.
+    </p>
+
+    <div class="ladder">
+      <div class="ladder-step">
+        <div class="ladder-level">I</div>
+        <div class="ladder-content">
+          <h4>Human Moments</h4>
+          <p>Behind the scenes, humor, pride in the work. Low risk, high relatability.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-level">II</div>
+        <div class="ladder-content">
+          <h4>Hard Lessons</h4>
+          <p>Mistakes, pressure, decisions, learning curves. Builds respect and credibility.</p>
+        </div>
+      </div>
+      <div class="ladder-step">
+        <div class="ladder-level">III</div>
+        <div class="ladder-content">
+          <h4>Meaning & Identity</h4>
+          <p>Why this work exists at all. Used sparingly — but unforgettable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 09 — PODCAST STRATEGY -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-9">
+  <div class="glow glow-cool" style="bottom: -200px; left: -100px;"></div>
+  <div class="slide-inner">
+    <p class="label">Podcast Strategy</p>
+    <h2 class="headline" style="margin-bottom: 48px;">
+      Two paths.<br><em>One vision.</em>
+    </h2>
+
+    <div class="card-grid card-grid-2">
+      <div class="option-card">
+        <p class="label" style="margin-bottom: 16px;">Option A</p>
+        <h3>Interview Format</h3>
+        <p class="option-pos">Meaningful conversations sparked by heat, wellness, and design</p>
+        <ul>
+          <li>Guests: architects, athletes, wellness experts, founders</li>
+          <li>Focus: personal truths, not surface success</li>
+          <li>Repurpose into 20–40 clips per episode</li>
+        </ul>
+      </div>
+      <div class="option-card recommended">
+        <p class="label" style="margin-bottom: 16px;">Option B — Big Swing</p>
+        <h3>Narrative Podcast</h3>
+        <p class="option-pos">Short documentary stories about building sanctuaries</p>
+        <ul>
+          <li>Founder narration throughout</li>
+          <li>Real project journeys, start to finish</li>
+          <li>Client and team voices woven in</li>
+          <li>Becomes flagship brand content</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="body-text mt-lg" style="color: var(--muted); font-style: italic;">
+      Extremely differentiated. Nothing like this exists in the category.
+    </p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 10 — WHY THIS ISN'T MORE CONTENT -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-10">
+  <div class="slide-inner">
+    <p class="label">The Difference</p>
+    <h2 class="headline" style="margin-bottom: 48px;">
+      This isn't <em>"more content."</em>
+    </h2>
+
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <h3 style="color: var(--muted); text-decoration: line-through; text-decoration-color: var(--border);">What most agencies do</h3>
+        <ul class="not-list mt-sm">
+          <li>Post more often</li>
+          <li>Chase trends</li>
+          <li>Generic templates</li>
+          <li>Volume over meaning</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color: var(--cedar);">
+        <h3>What this system does</h3>
+        <ul class="pillar-card" style="padding: 0; border: none; background: none; list-style: none;">
+          <li>Builds long-term brand equity</li>
+          <li>Shortens sales cycles</li>
+          <li>Pre-sells trust before calls</li>
+          <li>Makes Cedar & Stone feel inevitable</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 11 — WHY PARTNER WITH US -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-11">
+  <div class="glow glow-cool" style="top: -100px; left: -200px;"></div>
+  <div class="slide-inner">
+    <p class="label">Why Partner With Us</p>
+    <h2 class="headline" style="margin-bottom: 48px;">
+      We're not an <em>agency.</em><br>We're builders.
+    </h2>
+
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <div class="card-num">01</div>
+        <h3>Strategy That Thinks</h3>
+        <p>We don't execute templates. We architect content systems built around your specific market position, buyer psychology, and brand truth.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">02</div>
+        <h3>Craft That Shows</h3>
+        <p>Premium production. Obsessive attention to detail. Every frame, every word reflects the quality Cedar & Stone puts into every build.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">03</div>
+        <h3>Founder-First Approach</h3>
+        <p>We know how to capture authentic voice without making it feel scripted. Real stories, real stakes — not marketing speak.</p>
+      </div>
+      <div class="card">
+        <div class="card-num">04</div>
+        <h3>Long-Game Mindset</h3>
+        <p>We build brand equity, not just content calendars. Every piece compounds. Trust builds. Sales cycles shorten over time.</p>
+      </div>
+    </div>
+
+    <div class="quote-block mt-xl">
+      <p>We only take on partners we believe in.<br>Cedar & Stone is one of them.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 12 — POSITIONING -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-12">
+  <div class="glow glow-warm" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"></div>
+  <div class="slide-inner" style="text-align: center;">
+    <p class="label">The Position We're Building Toward</p>
+    <div class="divider" style="margin: 24px auto 48px;"></div>
+    <h2 class="subhead" style="max-width: 700px; margin: 0 auto; line-height: 1.6;">
+      The most thoughtful, human, design-literate<br>
+      sauna builder in North America.
+    </h2>
+    <div class="divider" style="margin: 48px auto 0;"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SLIDE 13 — CLOSE -->
+<!-- ════════════════════════════════════════════ -->
+<div class="slide" id="slide-13">
+  <div class="glow glow-warm" style="bottom: -200px; right: -200px;"></div>
+  <div class="slide-inner">
+    <p class="label">The Strategy — One Line</p>
+    <div class="divider" style="margin-bottom: 40px;"></div>
+    <p class="final-text">
+      We don't want to post more content.
+    </p>
+    <p class="final-text mt-md">
+      We want to turn Cedar & Stone into <strong>the most trusted and meaningful voice in high-end sauna and wellness</strong> — where the content does the trust-building before the sales conversation ever starts.
+    </p>
+
+    <div style="margin-top: 80px; padding-top: 40px; border-top: 1px solid var(--border);">
+      <p style="font-size: 0.75rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase;">Let's build something inevitable.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- SCRIPTS -->
+<!-- ════════════════════════════════════════════ -->
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  const navDotsContainer = document.getElementById('navDots');
+  const slideCounter = document.getElementById('slideCounter');
+
+  // Create nav dots
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot';
+    dot.addEventListener('click', () => {
+      slides[i].scrollIntoView({ behavior: 'smooth' });
+    });
+    navDotsContainer.appendChild(dot);
+  });
+
+  const navDots = document.querySelectorAll('.nav-dot');
+
+  // Intersection observer for active state
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const index = Array.from(slides).indexOf(entry.target);
+        navDots.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+        const num = String(index + 1).padStart(2, '0');
+        const total = String(totalSlides).padStart(2, '0');
+        slideCounter.textContent = `${num} / ${total}`;
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(slide => observer.observe(slide));
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    const current = Array.from(slides).findIndex(slide => {
+      const rect = slide.getBoundingClientRect();
+      return rect.top >= -100 && rect.top <= window.innerHeight / 2;
+    });
+
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      if (current < totalSlides - 1) slides[current + 1].scrollIntoView({ behavior: 'smooth' });
+    }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (current > 0) slides[current - 1].scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+</script>
+
+</body>
+</html>
